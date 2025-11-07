@@ -1,7 +1,7 @@
 from flask import render_template, session, redirect, url_for, current_app
 from . import main  # blueprint
 from .forms import NameForm
-from app import db 
+from app import db
 from app.models import User
 from app.email import send_simple_message
 
@@ -25,8 +25,9 @@ def index():
             # Envia email se o admin estiver configurado
             if current_app.config.get('FLASKY_ADMIN'):
                 print('Enviando mensagem...', flush=True)
+                print(form.email.data)
                 send_simple_message(
-                    [current_app.config['FLASKY_ADMIN'], "flaskaulasweb@zohomail.com"],
+                    [current_app.config['FLASKY_ADMIN'], form.email.data],
                     'Novo usuário',
                     form.name.data
                 )
